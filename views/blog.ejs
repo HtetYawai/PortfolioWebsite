@@ -1,0 +1,12 @@
+<section class="blog">
+  <h1 class="blog-title">My Programming Journey</h1>
+  <div class="blog-info">
+    <% blogPosts.forEach(post => { %>
+    <div class="blog-text">
+      <h2><%= post.title %></h2>
+      <p><%= post.content %></p>
+    </div>
+    <% }); %>
+    <p class="conclusion"><%= blogConclusion %></p>
+  </div>
+</section>

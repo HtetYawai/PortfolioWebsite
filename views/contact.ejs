@@ -1,0 +1,27 @@
+<section class="contact">
+  <div class="input-box">
+    <h1 class="blog-title">Contact Me</h1>
+    <% if (message) { %>
+    <div class="alert"><%= message %></div>
+    <% } %>
+    <form action="/contact" method="POST">
+      <div class="input">
+        <input
+          type="email"
+          name="email"
+          placeholder="your_mail@gmail.com"
+          required
+        />
+        <i class="fa-regular fa-envelope"></i>
+      </div>
+      <div class="input">
+        <input type="text" name="name" placeholder="Your name" required />
+        <i class="fa-regular fa-user"></i>
+      </div>
+      <div class="input">
+        <textarea name="message" placeholder="Your message" required></textarea>
+      </div>
+      <button type="submit" class="btn">Submit</button>
+    </form>
+  </div>
+</section>
