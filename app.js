@@ -1,9 +1,18 @@
+require("dotenv").config();
+const mongoose = require("mongoose");
+const Message = require("./models/Message");
+
 const express = require("express");
 const bodyParser = require("body-parser");
 const expressLayouts = require("express-ejs-layouts");
 
 const path = require("path");
 const app = express();
+
+mongoose
+  .connect(process.env.MONGO_URI)
+  .then(() => console.log("MongoDB Connected"))
+  .catch((err) => console.log(err));
 
 // Configure EJS
 app.set("view engine", "ejs");
@@ -110,22 +119,32 @@ app.get("/contact", (req, res) => {
   });
 });
 
-app.get("/admin/messages", (req, res) => {
+app.get("/admin/messages", async (req, res) => {
+  const messages = await Message.find().sort({ date: -1 });
+
   res.render("messages", {
     title: "Messages",
-    messages: messages, // Pass all messages to the view
+    messages: messages,
   });
 });
-app.post("/contact", (req, res) => {
-  const { name, email, message } = req.body;
-  const newMessage = { name, email, message, date: new Date() };
-  messages.push(newMessage);
-  console.log("New message received:", { name, email, message });
 
-  res.render("contact", {
-    title: "Contact Me",
-    message: "Thank you for your message! I'll get back to you soon.",
-  });
+app.post("/contact", async (req, res) => {
+  try {
+    const { name, email, message } = req.body;
+
+    await Message.create({ name, email, message });
+
+    res.render("contact", {
+      title: "Contact Me",
+      message: "Thank you for your message! I'll get back to you soon.",
+    });
+  } catch (err) {
+    console.log(err);
+    res.render("contact", {
+      title: "Contact Me",
+      message: "Something went wrong. Please try again.",
+    });
+  }
 });
 
 // Start server

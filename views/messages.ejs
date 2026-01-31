@@ -1,0 +1,13 @@
+<section class="projects-section">
+  <div class="section-container">
+    <h1>Received Messages</h1>
+
+    <% messages.forEach(msg => { %>
+      <div class="project-card" style="padding:20px; margin-bottom:20px;">
+        <h3><%= msg.name %> (<%= msg.email %>)</h3>
+        <p><%= msg.message %></p>
+        <small><%= msg.date.toDateString() %></small>
+      </div>
+    <% }) %>
+  </div>
+</section>
